@@ -1,0 +1,123 @@
+page {
+  background: #f4f8fd;
+}
+
+.records-page {
+  padding: 30rpx 28rpx 60rpx;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28rpx;
+  padding: 30rpx;
+  border-radius: 28rpx;
+  color: #fff;
+  background: linear-gradient(135deg,#d98039,#efa75d);
+}
+
+.head-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 82rpx;
+  height: 82rpx;
+  margin-right: 22rpx;
+  border-radius: 22rpx;
+  background: rgba(255,255,255,.2);
+  font-size: 35rpx;
+  font-weight: 750;
+}
+
+.title {
+  font-size: 43rpx;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.desc {
+  margin-top: 6rpx;
+  font-size: 29rpx;
+  line-height: 1.45;
+  opacity: .9;
+}
+
+.empty {
+  padding: 94rpx 30rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  color: #627288;
+  text-align: center;
+  font-size: 32rpx;
+  line-height: 1.6;
+  box-shadow: 0 10rpx 28rpx rgba(37,79,132,.07);
+}
+
+.empty.error {
+  color: #c84f4f;
+}
+
+.good {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 100rpx;
+  margin: 0 auto 27rpx;
+  border-radius: 50%;
+  color: #fff;
+  background: #28aa7e;
+  font-size: 50rpx;
+}
+
+.empty-title {
+  margin-bottom: 11rpx;
+  color: #26364c;
+  font-size: 38rpx;
+  font-weight: 750;
+}
+
+.record {
+  margin-bottom: 22rpx;
+  padding: 30rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 28rpx rgba(37,79,132,.07);
+}
+
+.record-time {
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #e9eef4;
+  color: #627288;
+  font-size: 29rpx;
+  line-height: 1.45;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding-top: 24rpx;
+  font-size: 34rpx;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #2f4057;
+}
+
+.metric text+text {
+  flex: none;
+  color: #d94e57;
+  font-size: 37rpx;
+}
+
+.advice {
+  margin-top: 24rpx;
+  padding: 23rpx;
+  border-radius: 18rpx;
+  background: #fff5e8;
+  color: #715235;
+  font-size: 30rpx;
+  line-height: 1.7;
+}

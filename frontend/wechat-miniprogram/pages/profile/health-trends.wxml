@@ -1,0 +1,15 @@
+<!-- 健康趋势页面 -->
+<view class="trend-page {{role === 'elderly' ? 'elderly-mode' : ''}}">
+  <view class="trend-head"><view><view class="title">健康趋势</view><view class="desc">本机保存的新测量记录会汇总到这里</view></view><image class="trend-icon feature-icon-image" src="/image/feature-icons/trend.png" mode="aspectFit" /></view>
+  <view class="period-switch"><view class="period {{period === 7 ? 'active' : ''}}" data-period="7" bindtap="changePeriod">最近7天</view><view class="period {{period === 30 ? 'active' : ''}}" data-period="30" bindtap="changePeriod">最近30天</view></view>
+
+  <view wx:if="{{hasData}}" class="summary-grid">
+    <view class="summary-card"><view class="summary-label">本期记录</view><view><text class="summary-value">{{snapshotCount}}</text><text class="summary-unit">次</text></view></view>
+    <view class="summary-card heart"><view class="summary-label">最近有记录日的平均心率</view><view><text class="summary-value">{{latest.heartRate || '--'}}</text><text class="summary-unit">bpm</text></view></view>
+    <view class="summary-card oxygen"><view class="summary-label">最近有记录日的平均血氧</view><view><text class="summary-value">{{latest.bloodOxygen || '--'}}</text><text class="summary-unit">%</text></view></view>
+  </view>
+
+  <view wx:if="{{hasData}}" class="chart-card"><canvas class="trend-canvas" canvas-id="trendCanvas"></canvas><view class="chart-legend"><view><text class="legend-dot heart"></text>心率日均值</view><view><text class="legend-dot oxygen"></text>血氧日均值</view></view></view>
+  <view wx:else class="empty-card"><image class="empty-icon feature-icon-image" src="/image/feature-icons/trend.png" mode="aspectFit" /><view class="empty-title">暂时没有趋势数据</view><view class="empty-desc">返回首页点击“刷新”，成功获取健康数据后即可生成趋势</view></view>
+  <view class="notice">趋势数据仅保存在当前设备，清理小程序数据后会被删除。</view>
+</view>

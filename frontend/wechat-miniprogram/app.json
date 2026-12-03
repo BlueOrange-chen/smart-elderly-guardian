@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/auth/login/login",
+    "pages/auth/register/register",
+    "pages/profile/edit",
+    "pages/profile/health-trends",
+    "pages/profile/care-plan",
+    "pages/profile/health-report",
+    "pages/profile/guide",
+    "pages/index/index",
+    "pages/camera/camera",
+    "pages/ai/ai",
+    "pages/profile/profile",
+    "pages/elderly/elderly",
+    "pages/elderly-ai/elderly-ai",
+    "pages/elderly-records/elderly-records"
+  ],
+  "window": {
+    "navigationBarTitleText": "安心守护",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#f5f9ff",
+    "backgroundColor": "#f5f9ff"
+  },
+  "permission": {
+    "scope.writePhotosAlbum": {
+      "desc": "用于保存生成的健康报告图片"
+    }
+  },
+  "tabBar": {
+    "color": "#8b98aa",
+    "selectedColor": "#247cff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "/TAB/home.png", "selectedIconPath": "/TAB/home-active.png" },
+      { "pagePath": "pages/ai/ai", "text": "AI 助手", "iconPath": "/TAB/ai.png", "selectedIconPath": "/TAB/ai-active.png" },
+      { "pagePath": "pages/profile/profile", "text": "异常记录", "iconPath": "/TAB/profile.png", "selectedIconPath": "/TAB/profile-active.png" }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

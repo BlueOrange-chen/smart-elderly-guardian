@@ -1,0 +1,10 @@
+<!-- 健康报告页面 -->
+<view class="report-page {{role === 'elderly' ? 'elderly-mode' : ''}}">
+  <view class="report-head"><view><view class="title">健康报告</view><view class="desc">根据本机保存的健康数据生成图片</view></view><image class="head-icon feature-icon-image" src="/image/feature-icons/report.png" mode="aspectFit" /></view>
+  <view class="period-switch"><view class="period {{period === 7 ? 'active' : ''}}" data-period="7" bindtap="changePeriod">7天报告</view><view class="period {{period === 30 ? 'active' : ''}}" data-period="30" bindtap="changePeriod">30天报告</view></view>
+
+  <view class="report-summary"><view><view class="person-name">{{personName}}</view><view class="person-info">{{personInfo || '个人健康资料'}}</view></view><view class="record-count">{{report.recordCount || 0}} 条本地记录</view></view>
+  <view class="canvas-card"><canvas class="report-canvas" canvas-id="reportCanvas"></canvas><view wx:if="{{generating}}" class="generating">正在生成清晰报告图…</view></view>
+  <view class="report-actions"><button class="save" loading="{{generating}}" disabled="{{generating}}" bindtap="saveReport">保存到相册</button><button class="share" disabled="{{generating}}" bindtap="shareReport">分享报告图片</button></view>
+  <view class="notice">报告中的异常次数根据本地记录计算，仅用于日常健康参考，不能替代医生诊断。</view>
+</view>

@@ -1,0 +1,193 @@
+/* 健康报告页面 */
+page {
+  background: #f4f8fd;
+}
+
+.report-page {
+  min-height: 100vh;
+  padding: 30rpx 28rpx 64rpx;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 100% 0, rgba(37, 168, 184, .15), transparent 32%);
+}
+
+.report-head,
+.report-summary,
+.report-actions {
+  display: flex;
+  align-items: center;
+}
+
+.report-head {
+  justify-content: space-between;
+  padding: 8rpx 6rpx 28rpx;
+}
+
+.title {
+  color: #172033;
+  font-size: 42rpx;
+  font-weight: 780;
+}
+
+.desc {
+  margin-top: 8rpx;
+  color: #74839a;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.head-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 76rpx;
+  height: 76rpx;
+  margin-left: 18rpx;
+  border-radius: 23rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #25a8b8, #54c7d3);
+  font-size: 30rpx;
+  font-weight: 750;
+}
+
+.feature-icon-image {
+  border-radius: 0;
+  background: transparent !important;
+}
+
+.period-switch {
+  display: flex;
+  gap: 12rpx;
+  padding: 8rpx;
+  border-radius: 24rpx;
+  background: #e6f0f4;
+}
+
+.period {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  border-radius: 18rpx;
+  color: #66828a;
+  font-size: 27rpx;
+}
+
+.period.active {
+  color: #fff;
+  background: #25a8b8;
+  box-shadow: 0 8rpx 20rpx rgba(37, 168, 184, .24);
+}
+
+.report-summary {
+  justify-content: space-between;
+  margin-top: 22rpx;
+  padding: 22rpx 26rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 26rpx rgba(37, 79, 132, .07);
+}
+
+.person-name {
+  color: #27364b;
+  font-size: 31rpx;
+  font-weight: 750;
+}
+
+.person-info,
+.record-count {
+  color: #8290a3;
+  font-size: 22rpx;
+}
+
+.person-info {
+  margin-top: 5rpx;
+}
+
+.canvas-card {
+  position: relative;
+  overflow: hidden;
+  margin-top: 22rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 14rpx 34rpx rgba(37, 79, 132, .1);
+}
+
+.report-canvas {
+  width: 694rpx;
+  height: 1500rpx;
+}
+
+.generating {
+  position: absolute;
+  right: 20rpx;
+  bottom: 18rpx;
+  padding: 10rpx 16rpx;
+  border-radius: 16rpx;
+  color: #247cff;
+  background: rgba(239, 246, 255, .92);
+  font-size: 21rpx;
+}
+
+.report-actions {
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.report-actions button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 94rpx;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.report-actions .save {
+  color: #fff;
+  background: linear-gradient(135deg, #247cff, #55a7ff);
+}
+
+.report-actions .share {
+  color: #158696;
+  background: #e5f7f9;
+}
+
+.notice {
+  margin-top: 24rpx;
+  color: #8190a3;
+  font-size: 23rpx;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.elderly-mode .title {
+  font-size: 49rpx;
+}
+
+.elderly-mode .desc,
+.elderly-mode .person-info,
+.elderly-mode .record-count,
+.elderly-mode .notice {
+  font-size: 28rpx;
+}
+
+.elderly-mode .period {
+  height: 88rpx;
+  font-size: 31rpx;
+}
+
+.elderly-mode .person-name {
+  font-size: 38rpx;
+}
+
+.elderly-mode .report-actions button {
+  height: 108rpx;
+  font-size: 33rpx;
+}

@@ -1,0 +1,11 @@
+<view class="auth-page">
+  <view class="brand"><image class="brand-icon" src="/image/mini-program-icon.png" mode="aspectFill" /><view class="brand-name">安心守护</view><view class="brand-desc">让关心，时刻都在身边</view></view>
+  <view class="auth-card">
+    <view class="card-title">欢迎回来</view><view class="card-desc">登录后查看专属健康服务</view>
+    <view class="field"><view class="field-label">账号</view><input value="{{username}}" bindinput="onUsernameInput" placeholder="请输入账号" /></view>
+    <view class="field"><view class="field-label">密码</view><input value="{{password}}" bindinput="onPasswordInput" password placeholder="请输入密码" confirm-type="done" bindconfirm="submit" /></view>
+    <button class="login-button" loading="{{loading}}" bindtap="submit">登录</button>
+    <view class="register-link" bindtap="openRegister">还没有账号？<text>立即注册</text></view>
+  </view>
+  <view wx:if="{{development}}" class="server-tip">开发联调使用新建测试账号</view>
+</view>

@@ -1,0 +1,62 @@
+<!-- 家属和老人共用的个人资料、账号关联与设备绑定页面 -->
+<view class="profile-edit-page {{role === 'elderly' ? 'elderly-mode' : ''}}">
+  <view class="edit-hero {{role}}">
+    <view class="hero-icon">{{role === 'family' ? '家' : '安'}}</view>
+    <view>
+      <view class="hero-title">{{role === 'family' ? '账号与家庭' : '我的个人信息'}}</view>
+      <view class="hero-desc">{{role === 'family' ? '完善本人资料并关联老人账号' : '完善资料并绑定健康设备'}}</view>
+    </view>
+  </view>
+
+  <view class="form-card">
+    <view class="section-title">{{role === 'family' ? '家属个人信息' : '基本信息'}}</view>
+    <view class="field">
+      <view class="label">姓名{{role === 'family' ? '（选填）' : ''}}</view>
+      <input value="{{profile.name}}" data-field="name" bindinput="onProfileInput" placeholder="请输入姓名" />
+    </view>
+
+    <block wx:if="{{role === 'elderly'}}">
+      <view class="two-columns">
+        <view class="field"><view class="label">年龄</view><input value="{{profile.age}}" data-field="age" bindinput="onProfileInput" type="number" placeholder="年龄" /></view>
+        <view class="field"><view class="label">性别</view><picker range="{{genders}}" value="{{genderIndex}}" bindchange="onGenderChange"><view class="picker-value">{{genders[genderIndex]}}<text>⌄</text></view></picker></view>
+      </view>
+    </block>
+
+    <view class="field"><view class="label">联系电话</view><input value="{{profile.phone}}" data-field="phone" bindinput="onProfileInput" type="number" maxlength="11" placeholder="请输入手机号" /></view>
+
+    <block wx:if="{{role === 'elderly'}}">
+      <view class="section-title divided">联系与健康信息</view>
+      <view class="field"><view class="label">紧急联系人姓名</view><input value="{{profile.emergencyContactName}}" data-field="emergencyContactName" bindinput="onProfileInput" placeholder="例如：李女士" /></view>
+      <view class="field"><view class="label">紧急联系人电话</view><input value="{{profile.emergencyContact}}" data-field="emergencyContact" bindinput="onProfileInput" type="number" maxlength="11" placeholder="用于紧急联系" /></view>
+      <view class="field"><view class="label">居住地址</view><input value="{{profile.address}}" data-field="address" bindinput="onProfileInput" placeholder="填写到市或区即可" /></view>
+      <view class="field"><view class="label">既往病史</view><textarea value="{{profile.medicalHistory}}" data-field="medicalHistory" bindinput="onProfileInput" placeholder="例如：高血压、糖尿病；没有可不填" maxlength="200" /></view>
+    </block>
+
+    <button class="save-button" loading="{{saving}}" disabled="{{saving}}" bindtap="saveProfile">保存个人信息</button>
+    <view class="storage-tip">文档暂未提供资料修改接口，本按钮的改动仅保存在当前设备</view>
+  </view>
+
+  <view wx:if="{{role === 'family'}}" class="form-card link-card">
+    <view class="section-title">关联老人账号</view>
+    <view class="section-desc">老人需先注册老人端账号，关联后即可查看其健康数据。</view>
+    <view class="field"><view class="label">老人登录账号</view><input value="{{elderUsername}}" data-field="elderUsername" bindinput="onLinkInput" placeholder="例如：elder001" /></view>
+    <view class="field"><view class="label">与老人关系</view><input value="{{relationship}}" data-field="relationship" bindinput="onLinkInput" placeholder="例如：父子、母女" /></view>
+    <button class="link-button" loading="{{linking}}" disabled="{{linking}}" bindtap="linkElder">关联老人</button>
+
+    <view wx:if="{{linkedElders.length}}" class="linked-section">
+      <view class="linked-title">已关联老人（点击切换）</view>
+      <view class="elder-row {{selectedElderId === item.elderId ? 'selected' : ''}}" wx:for="{{linkedElders}}" wx:key="elderId" data-id="{{item.elderId}}" bindtap="selectElder">
+        <view class="elder-avatar">{{item.initial}}</view>
+        <view class="elder-copy"><view class="elder-name">{{item.name}}</view><view class="elder-meta">{{item.username || '老人账号'}}{{item.relationship ? ' · ' + item.relationship : ''}}</view></view>
+        <view class="elder-state">{{selectedElderId === item.elderId ? '当前查看' : '选择'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{role === 'elderly'}}" class="form-card device-card">
+    <view class="section-title">绑定健康设备</view>
+    <view class="section-desc">一台设备只能绑定一位老人，请填写设备端使用的编号。</view>
+    <view class="field"><view class="label">设备编号</view><input value="{{profile.deviceId}}" data-field="deviceId" bindinput="onProfileInput" placeholder="例如：device-001" /></view>
+    <button class="link-button elder-bind" loading="{{binding}}" disabled="{{binding}}" bindtap="bindDevice">绑定设备</button>
+  </view>
+</view>

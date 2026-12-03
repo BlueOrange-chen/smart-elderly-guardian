@@ -1,0 +1,246 @@
+/* 首次使用引导页面 */
+page {
+  background: #f4f8fd;
+}
+
+.guide-page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 50rpx;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 100% 0, rgba(73, 151, 255, .17), transparent 32%);
+}
+
+.guide-top,
+.guide-actions,
+.dots {
+  display: flex;
+  align-items: center;
+}
+
+.guide-top {
+  justify-content: space-between;
+  padding: 8rpx 6rpx 28rpx;
+}
+
+.guide-title {
+  color: #172033;
+  font-size: 40rpx;
+  font-weight: 780;
+}
+
+.guide-sub {
+  margin-top: 8rpx;
+  color: #75849a;
+  font-size: 24rpx;
+}
+
+.step {
+  flex: none;
+  margin-left: 18rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 20rpx;
+  color: #247cff;
+  background: #e8f2ff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.guide-swiper {
+  height: 930rpx;
+}
+
+.slide-card {
+  overflow: hidden;
+  height: 880rpx;
+  margin: 0 4rpx;
+  border-radius: 32rpx;
+  background: #fff;
+  box-shadow: 0 16rpx 42rpx rgba(37, 79, 132, .09);
+}
+
+.visual {
+  position: relative;
+  overflow: hidden;
+  height: 350rpx;
+  background: linear-gradient(135deg, #247cff, #6cb2ff);
+}
+
+.visual.purple {
+  background: linear-gradient(135deg, #6756bd, #a185e2);
+}
+
+.visual.orange {
+  background: linear-gradient(135deg, #e68435, #f3b263);
+}
+
+.visual.cyan {
+  background: linear-gradient(135deg, #1595a8, #59c9d5);
+}
+
+.visual.green {
+  background: linear-gradient(135deg, #218f71, #4cc097);
+}
+
+.visual-ring {
+  position: absolute;
+  z-index: 2;
+  top: 60rpx;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 210rpx;
+  height: 210rpx;
+  border: 5rpx solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+  transform: translateX(-50%);
+}
+
+.visual-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 38rpx;
+  color: #fff;
+  background: rgba(255, 255, 255, .2);
+  font-size: 61rpx;
+  font-weight: 800;
+}
+
+.visual-wave {
+  position: absolute;
+  width: 440rpx;
+  height: 440rpx;
+  border: 3rpx solid rgba(255, 255, 255, .17);
+  border-radius: 50%;
+}
+
+.visual-wave.one {
+  top: -170rpx;
+  right: -180rpx;
+}
+
+.visual-wave.two {
+  bottom: -300rpx;
+  left: -130rpx;
+}
+
+.slide-copy {
+  padding: 42rpx 38rpx;
+}
+
+.slide-title {
+  color: #25344a;
+  font-size: 40rpx;
+  font-weight: 790;
+  text-align: center;
+}
+
+.slide-desc {
+  margin-top: 24rpx;
+  color: #53647a;
+  font-size: 29rpx;
+  line-height: 1.8;
+}
+
+.slide-tip {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 30rpx;
+  padding: 22rpx;
+  border-radius: 22rpx;
+  color: #62738a;
+  background: #f1f6fc;
+  font-size: 25rpx;
+  line-height: 1.65;
+}
+
+.tip-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34rpx;
+  height: 34rpx;
+  margin: 4rpx 13rpx 0 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #247cff;
+  font-size: 22rpx;
+  font-weight: 750;
+}
+
+.dots {
+  justify-content: center;
+  gap: 12rpx;
+  height: 52rpx;
+}
+
+.dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #cad5e3;
+  transition: all .2s;
+}
+
+.dot.active {
+  width: 38rpx;
+  border-radius: 8rpx;
+  background: #247cff;
+}
+
+.guide-actions {
+  gap: 18rpx;
+  margin-top: 8rpx;
+}
+
+.guide-actions button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 24rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.previous {
+  color: #68788e;
+  background: #e9eff7;
+}
+
+.next {
+  color: #fff;
+  background: linear-gradient(135deg, #247cff, #55a7ff);
+}
+
+.elderly-mode .guide-title {
+  font-size: 47rpx;
+}
+
+.elderly-mode .guide-sub,
+.elderly-mode .step,
+.elderly-mode .slide-tip {
+  font-size: 29rpx;
+}
+
+.elderly-mode .slide-title {
+  font-size: 47rpx;
+}
+
+.elderly-mode .slide-desc {
+  font-size: 34rpx;
+}
+
+.elderly-mode .guide-actions button {
+  height: 108rpx;
+  font-size: 34rpx;
+}

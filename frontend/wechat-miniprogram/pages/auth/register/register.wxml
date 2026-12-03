@@ -1,0 +1,81 @@
+<view class="register-page">
+  <view class="intro">
+    <view class="title">创建守护账号</view>
+    <view class="desc">选择使用身份，我们会提供对应的页面体验</view>
+  </view>
+
+  <view class="role-grid">
+    <view class="role-card {{role === 'family' ? 'active' : ''}}" data-role="family" bindtap="selectRole">
+      <view class="role-icon">家</view>
+      <view class="role-name">老人家属</view>
+      <view class="role-desc">远程查看和照护老人</view>
+    </view>
+    <view class="role-card elderly {{role === 'elderly' ? 'active' : ''}}" data-role="elderly" bindtap="selectRole">
+      <view class="role-icon">安</view>
+      <view class="role-name">老人用户</view>
+      <view class="role-desc">大字简洁健康服务</view>
+    </view>
+  </view>
+
+  <view class="form-card">
+    <view class="section-title">账号信息</view>
+    <view class="field">
+      <view class="label">登录账号</view>
+      <input data-field="username" bindinput="onAccountInput" placeholder="至少 3 个字符" />
+    </view>
+    <view class="field">
+      <view class="label">登录密码</view>
+      <input data-field="password" bindinput="onAccountInput" password placeholder="至少 6 位" />
+    </view>
+    <view class="field">
+      <view class="label">确认密码</view>
+      <input data-field="confirmPassword" bindinput="onAccountInput" password placeholder="再次输入密码" />
+    </view>
+
+    <view class="section-title profile-title">{{role === 'family' ? '家属信息' : '我的基本信息'}}</view>
+    <view class="field">
+      <view class="label">{{role === 'family' ? '家属姓名（选填）' : '姓名'}}</view>
+      <input data-field="name" bindinput="onProfileInput" placeholder="请输入姓名" />
+    </view>
+    <view class="field">
+      <view class="label">联系电话{{role === 'family' ? '（选填）' : ''}}</view>
+      <input data-field="phone" bindinput="onProfileInput" type="number" maxlength="11" placeholder="请输入手机号" />
+    </view>
+
+    <block wx:if="{{role === 'elderly'}}">
+      <view class="section-title profile-title">健康联系信息</view>
+      <view class="two-columns">
+        <view class="field">
+          <view class="label">年龄</view>
+          <input data-field="age" bindinput="onProfileInput" type="number" placeholder="年龄" />
+        </view>
+        <view class="field">
+          <view class="label">性别</view>
+          <picker range="{{genders}}" value="{{genderIndex}}" bindchange="onGenderChange">
+            <view class="picker-value">{{genders[genderIndex]}}⌄</view>
+          </picker>
+        </view>
+      </view>
+      <view class="field">
+        <view class="label">紧急联系人电话</view>
+        <input data-field="emergencyContact" bindinput="onProfileInput" type="number" maxlength="11" placeholder="用于紧急联系" />
+      </view>
+      <view class="field">
+        <view class="label">居住地址</view>
+        <input data-field="address" bindinput="onProfileInput" placeholder="填写到市或区即可" />
+      </view>
+      <view class="field">
+        <view class="label">既往病史</view>
+        <textarea data-field="medicalHistory" bindinput="onProfileInput" placeholder="例如：高血压、糖尿病；没有可不填" maxlength="200" />
+      </view>
+      <view class="field">
+        <view class="label">设备编号（选填）</view>
+        <input data-field="deviceId" bindinput="onProfileInput" placeholder="例如：device-001，也可注册后绑定" />
+      </view>
+    </block>
+
+    <view wx:else class="role-notice">注册完成后，可在“我的－编辑资料”中通过老人账号进行关联。</view>
+    <button class="submit" loading="{{loading}}" bindtap="submit">完成注册</button>
+    <view class="privacy-tip">账号和资料将保存到安心守护服务器</view>
+  </view>
+</view>

@@ -1,0 +1,165 @@
+page {
+  background: #f4f8fd;
+}
+
+.register-page {
+  padding: 30rpx 28rpx 60rpx;
+  background: radial-gradient(circle at 100% 0,rgba(73,151,255,.15),transparent 30%);
+}
+
+.intro {
+  padding: 10rpx 8rpx 28rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 750;
+  color: #172033;
+}
+
+.desc {
+  margin-top: 8rpx;
+  color: #7e8da2;
+  font-size: 24rpx;
+}
+
+.role-grid {
+  display: flex;
+  gap: 18rpx;
+  margin-bottom: 24rpx;
+}
+
+.role-card {
+  flex: 1;
+  padding: 25rpx 20rpx;
+  border: 3rpx solid transparent;
+  border-radius: 26rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 28rpx rgba(37,79,132,.07);
+}
+
+.role-card.active {
+  border-color: #247cff;
+  background: #eef6ff;
+}
+
+.role-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55rpx;
+  height: 55rpx;
+  border-radius: 17rpx;
+  color: #fff;
+  background: #247cff;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.elderly .role-icon {
+  background: #25a67a;
+}
+
+.role-name {
+  margin-top: 15rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #27364b;
+}
+
+.role-desc {
+  margin-top: 5rpx;
+  color: #8b98aa;
+  font-size: 20rpx;
+}
+
+.form-card {
+  padding: 32rpx 28rpx;
+  background: #fff;
+  border: 1rpx solid #e2eaf4;
+  border-radius: 30rpx;
+  box-shadow: 0 16rpx 42rpx rgba(37,79,132,.08);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 720;
+  color: #25344a;
+}
+
+.profile-title {
+  padding-top: 30rpx;
+  margin-top: 12rpx;
+  border-top: 1rpx solid #edf1f6;
+}
+
+.field {
+  flex: 1;
+  margin-top: 22rpx;
+}
+
+.label {
+  margin: 0 0 10rpx 4rpx;
+  color: #59687c;
+  font-size: 23rpx;
+}
+
+.field input,
+.picker-value,
+.field textarea {
+  width: 100%;
+  padding: 0 22rpx;
+  border: 2rpx solid #e3eaf3;
+  border-radius: 20rpx;
+  background: #f9fbfd;
+  box-sizing: border-box;
+  font-size: 26rpx;
+}
+
+.field input,
+.picker-value {
+  height: 82rpx;
+  line-height: 82rpx;
+}
+
+.picker-value {
+  color: #35445a;
+}
+
+.field textarea {
+  height: 140rpx;
+  padding-top: 20rpx;
+}
+
+.two-columns {
+  display: flex;
+  gap: 18rpx;
+}
+
+.role-notice {
+  margin-top: 28rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 18rpx;
+  color: #526b8d;
+  background: #eef6ff;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.submit {
+  height: 120rpx;
+  line-height: 90rpx;
+  margin-top: 38rpx;
+  color: #fff;
+  background: linear-gradient(135deg,#247cff,#55a7ff);
+  border-radius: 24rpx;
+  font-size: 29rpx;
+  font-weight: 650;
+}
+
+.privacy-tip {
+  text-align: center;
+  margin-top: 22rpx;
+  color: #9aa5b4;
+  font-size: 20rpx;
+}

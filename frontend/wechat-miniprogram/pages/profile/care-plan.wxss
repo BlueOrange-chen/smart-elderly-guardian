@@ -1,0 +1,351 @@
+/* 每日照护计划页面 */
+page {
+  background: #f4f8fd;
+}
+
+.plan-page {
+  min-height: 100vh;
+  padding: 30rpx 28rpx 64rpx;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 100% 0, rgba(226, 145, 62, .15), transparent 32%);
+}
+
+.page-head,
+.progress-card,
+.plan-item,
+.picker-value {
+  display: flex;
+  align-items: center;
+}
+
+.page-head {
+  justify-content: space-between;
+  padding: 8rpx 6rpx 28rpx;
+}
+
+.title {
+  color: #172033;
+  font-size: 42rpx;
+  font-weight: 780;
+}
+
+.desc {
+  margin-top: 8rpx;
+  color: #74839a;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.head-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 76rpx;
+  height: 76rpx;
+  margin-left: 18rpx;
+  border-radius: 23rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #df8734, #f0ad63);
+  font-size: 30rpx;
+  font-weight: 750;
+}
+
+.feature-icon-image {
+  border-radius: 0;
+  background: transparent !important;
+}
+
+.progress-card,
+.add-form,
+.plan-item,
+.empty {
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(37, 79, 132, .08);
+}
+
+.progress-card {
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+}
+
+.progress-title {
+  color: #65758a;
+  font-size: 25rpx;
+}
+
+.progress-number {
+  display: inline-block;
+  margin-top: 6rpx;
+  color: #28374c;
+  font-size: 48rpx;
+  font-weight: 800;
+}
+
+.progress-total {
+  color: #8491a3;
+  font-size: 25rpx;
+}
+
+.progress-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78rpx;
+  height: 78rpx;
+  border: 7rpx solid #f0d7bb;
+  border-radius: 50%;
+  color: #d98435;
+  font-size: 31rpx;
+  font-weight: 750;
+}
+
+.progress-ring.complete {
+  border-color: #37b88d;
+  color: #239a75;
+}
+
+.add-button,
+.confirm-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.add-button {
+  height: 92rpx;
+  margin-top: 22rpx;
+  border-radius: 24rpx;
+  color: #d47d2d;
+  background: #fff2e5;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.add-form {
+  margin-top: 18rpx;
+  padding: 30rpx;
+}
+
+.form-title,
+.list-title {
+  color: #28374c;
+  font-size: 31rpx;
+  font-weight: 750;
+}
+
+.field {
+  margin-top: 22rpx;
+}
+
+.label {
+  margin: 0 0 10rpx 4rpx;
+  color: #65758a;
+  font-size: 24rpx;
+}
+
+.field input,
+.picker-value {
+  width: 100%;
+  height: 84rpx;
+  padding: 0 22rpx;
+  box-sizing: border-box;
+  border: 2rpx solid #e3eaf3;
+  border-radius: 20rpx;
+  background: #f9fbfd;
+  font-size: 27rpx;
+}
+
+.picker-value {
+  justify-content: space-between;
+}
+
+.picker-value text {
+  color: #8d9bad;
+}
+
+.confirm-add {
+  height: 88rpx;
+  margin-top: 28rpx;
+  border-radius: 22rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #df8734, #f0ad63);
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.list-title {
+  margin: 38rpx 6rpx 18rpx;
+}
+
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.plan-item {
+  min-height: 112rpx;
+  padding: 20rpx 22rpx;
+}
+
+.check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44rpx;
+  height: 44rpx;
+  border: 3rpx solid #c5d1df;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 25rpx;
+}
+
+.type-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  margin: 0 18rpx;
+  border-radius: 19rpx;
+  color: #d47d2d;
+  background: #fff1e2;
+  font-size: 26rpx;
+  font-weight: 730;
+}
+
+.plan-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-name {
+  overflow: hidden;
+  color: #2f3f55;
+  font-size: 29rpx;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-meta {
+  margin-top: 6rpx;
+  color: #8391a4;
+  font-size: 23rpx;
+}
+
+.delete {
+  margin-left: 14rpx;
+  padding: 12rpx 8rpx;
+  color: #e3695e;
+  font-size: 23rpx;
+}
+
+.plan-item.done {
+  opacity: .68;
+}
+
+.plan-item.done .check {
+  border-color: #25a67a;
+  background: #25a67a;
+}
+
+.plan-item.done .plan-name {
+  text-decoration: line-through;
+}
+
+.empty {
+  padding: 70rpx 36rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82rpx;
+  height: 82rpx;
+  margin: 0 auto 22rpx;
+  border-radius: 24rpx;
+  color: #fff;
+  background: #e7a15c;
+  font-size: 32rpx;
+}
+
+.empty-title {
+  color: #35445a;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.empty-desc,
+.tip {
+  color: #8390a3;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.empty-desc {
+  margin-top: 10rpx;
+}
+
+.tip {
+  margin-top: 26rpx;
+  text-align: center;
+}
+
+.elderly-mode .title {
+  font-size: 49rpx;
+}
+
+.elderly-mode .desc,
+.elderly-mode .label,
+.elderly-mode .empty-desc,
+.elderly-mode .tip,
+.elderly-mode .plan-meta,
+.elderly-mode .progress-title {
+  font-size: 28rpx;
+}
+
+.elderly-mode .progress-number {
+  font-size: 56rpx;
+}
+
+.elderly-mode .progress-total,
+.elderly-mode .add-button,
+.elderly-mode .confirm-add,
+.elderly-mode .field input,
+.elderly-mode .picker-value {
+  font-size: 32rpx;
+}
+
+.elderly-mode .add-button,
+.elderly-mode .confirm-add,
+.elderly-mode .field input,
+.elderly-mode .picker-value {
+  height: 100rpx;
+}
+
+.elderly-mode .form-title,
+.elderly-mode .list-title {
+  font-size: 37rpx;
+}
+
+.elderly-mode .plan-item {
+  min-height: 130rpx;
+}
+
+.elderly-mode .plan-name {
+  font-size: 35rpx;
+}
+
+.elderly-mode .delete {
+  font-size: 28rpx;
+}

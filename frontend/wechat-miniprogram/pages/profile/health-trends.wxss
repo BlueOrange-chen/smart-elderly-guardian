@@ -1,0 +1,229 @@
+/* 健康趋势页面 */
+page {
+  background: #f4f8fd;
+}
+
+.trend-page {
+  min-height: 100vh;
+  padding: 30rpx 28rpx 60rpx;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 100% 0, rgba(93, 125, 232, .15), transparent 32%);
+}
+
+.trend-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 6rpx 28rpx;
+}
+
+.title {
+  color: #172033;
+  font-size: 42rpx;
+  font-weight: 780;
+}
+
+.desc {
+  margin-top: 8rpx;
+  color: #74839a;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.trend-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76rpx;
+  height: 76rpx;
+  margin-left: 18rpx;
+  border-radius: 23rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #5d7de8, #879df2);
+  font-size: 30rpx;
+  font-weight: 750;
+}
+
+.feature-icon-image {
+  border-radius: 0;
+  background: transparent !important;
+}
+
+.period-switch {
+  display: flex;
+  gap: 12rpx;
+  padding: 8rpx;
+  border-radius: 24rpx;
+  background: #e8eef8;
+}
+
+.period {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  border-radius: 18rpx;
+  color: #6d7d92;
+  font-size: 27rpx;
+}
+
+.period.active {
+  color: #fff;
+  background: #5d7de8;
+  box-shadow: 0 8rpx 20rpx rgba(93, 125, 232, .24);
+}
+
+.summary-grid {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 24rpx;
+}
+
+.summary-card {
+  flex: 1;
+  min-width: 0;
+  padding: 24rpx 14rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 26rpx rgba(37, 79, 132, .07);
+  text-align: center;
+}
+
+.summary-card.heart {
+  border-top: 5rpx solid #ff6572;
+}
+
+.summary-card.oxygen {
+  border-top: 5rpx solid #25a8b8;
+}
+
+.summary-label {
+  color: #7d8ba0;
+  font-size: 21rpx;
+}
+
+.summary-value {
+  display: inline-block;
+  margin-top: 10rpx;
+  color: #25344a;
+  font-size: 40rpx;
+  font-weight: 780;
+}
+
+.summary-unit {
+  margin-left: 4rpx;
+  color: #8491a3;
+  font-size: 19rpx;
+}
+
+.chart-card,
+.empty-card {
+  margin-top: 24rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 14rpx 34rpx rgba(37, 79, 132, .08);
+}
+
+.chart-card {
+  overflow: hidden;
+  padding-top: 14rpx;
+}
+
+.trend-canvas {
+  width: 694rpx;
+  height: 520rpx;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 34rpx;
+  padding: 0 20rpx 26rpx;
+  color: #66768a;
+  font-size: 23rpx;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 13rpx;
+  height: 13rpx;
+  margin-right: 8rpx;
+  border-radius: 50%;
+}
+
+.legend-dot.heart {
+  background: #ff6572;
+}
+
+.legend-dot.oxygen {
+  background: #25a8b8;
+}
+
+.empty-card {
+  padding: 90rpx 42rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 88rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 26rpx;
+  color: #fff;
+  background: #9aabe1;
+  font-size: 35rpx;
+}
+
+.empty-title {
+  color: #35445a;
+  font-size: 31rpx;
+  font-weight: 700;
+}
+
+.empty-desc,
+.notice {
+  color: #8390a3;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.empty-desc {
+  margin-top: 12rpx;
+}
+
+.notice {
+  margin-top: 24rpx;
+  text-align: center;
+}
+
+.elderly-mode .title {
+  font-size: 49rpx;
+}
+
+.elderly-mode .desc,
+.elderly-mode .notice,
+.elderly-mode .empty-desc,
+.elderly-mode .chart-legend {
+  font-size: 28rpx;
+}
+
+.elderly-mode .period,
+.elderly-mode .summary-label {
+  font-size: 30rpx;
+}
+
+.elderly-mode .period {
+  height: 86rpx;
+}
+
+.elderly-mode .summary-value {
+  font-size: 47rpx;
+}
+
+.elderly-mode .summary-unit {
+  font-size: 23rpx;
+}

@@ -1,0 +1,40 @@
+<view class="page-shell record-page">
+  <view class="record-head">
+    <view><view class="page-title">异常记录</view><view class="section-desc">按日期归档，及时关注指标变化</view></view>
+    <view class="alert-icon">!</view>
+  </view>
+
+  <view class="filter-card card">
+    <view class="filter-copy"><view class="filter-title">日期查询</view><view class="filter-desc">选择日期查看当天的异常记录</view></view>
+    <picker mode="date" value="{{selectedDate}}" end="{{maxDate}}" bindchange="onDateChange">
+      <view class="date-picker">{{selectedDate || '选择日期'}} <text>⌄</text></view>
+    </picker>
+  </view>
+
+  <view wx:if="{{dateGroups.length}}" class="archive-section">
+    <view class="archive-head"><view class="section-label">日期归档</view><view class="archive-count">共 {{dateGroups.length}} 天</view></view>
+    <scroll-view class="date-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="date-list">
+        <view class="date-chip {{viewMode === 'recent' ? 'active' : ''}}" bindtap="showRecent"><view>近期</view><text>{{recentRecords.length}} 条</text></view>
+        <view wx:for="{{dateGroups}}" wx:key="date" class="date-chip {{selectedDate === item.date ? 'active' : ''}}" data-date="{{item.date}}" bindtap="selectDate"><view>{{item.date}}</view><text>{{item.count}} 条</text></view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="list-head" wx:if="{{!loading && !errorMessage && allRecords.length}}">
+    <view class="section-label">{{viewMode === 'recent' ? '近期异常' : selectedDate}}</view>
+    <view class="list-summary">{{viewMode === 'recent' ? '仅展示最近 3 条' : displayedRecords.length + ' 条记录'}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty card"><view class="loading-ring"></view><view>正在获取记录…</view></view>
+  <view wx:elif="{{errorMessage}}" class="empty card"><view class="empty-symbol error">!</view><view class="empty-title">{{errorMessage}}</view><button class="retry" bindtap="loadData">重新加载</button></view>
+  <view wx:elif="{{!allRecords.length}}" class="empty card"><view class="empty-symbol">✓</view><view class="empty-title">近期状态良好</view><view class="empty-desc">暂时没有发现异常健康数据</view></view>
+  <view wx:elif="{{!displayedRecords.length}}" class="empty small card"><view class="empty-date">○</view><view class="empty-title">该日期没有异常记录</view><view class="empty-desc">可以选择其他日期继续查询</view></view>
+  <view wx:else class="record-list">
+    <view class="record card" wx:for="{{displayedRecords}}" wx:key="id">
+      <view class="record-top"><view class="record-badge">异常提醒</view><view class="record-time">{{item.dateKey}} · {{item.timeText}}</view></view>
+      <view wx:if="{{item.bloodOxygen}}" class="record-metric"><view><view class="metric-name">血氧偏低</view><view class="metric-tip">建议休息并再次测量</view></view><view><text class="metric-value">{{item.bloodOxygen}}</text><text class="metric-unit"> %</text></view></view>
+      <view wx:if="{{item.heartRate}}" class="record-metric"><view><view class="metric-name">心率异常</view><view class="metric-tip">请持续关注身体状态</view></view><view><text class="metric-value">{{item.heartRate}}</text><text class="metric-unit"> bpm</text></view></view>
+    </view>
+  </view>
+</view>
