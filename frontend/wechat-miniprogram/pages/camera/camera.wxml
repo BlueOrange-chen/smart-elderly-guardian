@@ -1,0 +1,66 @@
+<view class="page-shell camera-page {{elderlyMode ? 'elderly-mode' : ''}}">
+  <view class="page-head">
+    <view><view class="page-title">客厅摄像头</view><view class="page-sub"><text class="online-dot {{streamState === '实时画面' ? 'active' : ''}}"></text>{{streamState}}</view></view>
+    <view wx:if="{{development}}" class="tool-button" bindtap="openAccessForm">{{hasViewerAccess || hasControlAccess ? '更换联调令牌' : '填写联调令牌'}}</view>
+  </view>
+  <form wx:if="{{showAccessForm}}" class="access-card card" bindsubmit="saveAccess">
+    <view class="section-title">摄像头联调</view>
+    <input class="access-input" name="cameraId" value="{{cameraId}}" placeholder="硬件摄像头编号" />
+    <input class="access-input" name="viewerToken" password maxlength="-1" placeholder="观看令牌" />
+    <input class="access-input" name="controlToken" password maxlength="-1" placeholder="控制令牌" />
+    <view class="access-actions">
+      <button size="mini" bindtap="closeAccessForm">取消</button>
+      <button size="mini" type="primary" form-type="submit" disabled="{{controlling}}">启用</button>
+    </view>
+  </form>
+  <view class="video-card card">
+    <video
+      wx:if="{{videoUrl}}"
+      id="cameraVideo"
+      data-playback-id="{{playbackId}}"
+      class="player"
+      src="{{videoUrl}}"
+      autoplay="{{true}}"
+      muted="{{true}}"
+      controls="{{false}}"
+      show-center-play-btn="{{false}}"
+      show-play-btn="{{false}}"
+      show-fullscreen-btn="{{false}}"
+      enable-progress-gesture="{{false}}"
+      object-fit="contain"
+      bindwaiting="onVideoWaiting"
+      bindtimeupdate="onVideoTimeUpdate"
+      bindloadedmetadata="onVideoLoadedMetadata"
+      bindended="onVideoEnded"
+      binderror="onVideoError"
+    />
+    <image wx:elif="{{snapshotUrl}}" class="player" src="{{snapshotUrl}}" mode="aspectFit" bindload="onSnapshotLoad" binderror="onSnapshotError" />
+    <view wx:else class="video-empty"><view class="empty-camera"><view class="empty-lens"></view></view><view class="empty-title">{{streamState}}</view></view>
+    <cover-view wx:if="{{streamState === '实时画面'}}" class="live-badge"><cover-view class="live-dot"></cover-view>HLS LIVE</cover-view>
+  </view>
+  <view class="video-tools" wx:if="{{hasViewerAccess}}">
+    <view class="tool-button" bindtap="checkStreamStatus">{{checkingStream ? '正在查询' : '查看状态'}}</view>
+    <view class="tool-button" bindtap="showSnapshot">查看快照</view>
+    <view class="tool-button" bindtap="togglePlay">{{wantsVideo ? '暂停画面' : '播放视频'}}</view>
+    <view wx:if="{{wantsVideo}}" class="tool-button" bindtap="reconnect">重新连接</view>
+    <view wx:if="{{cameraStatus}}" class="camera-status">{{cameraStatus}}</view>
+  </view>
+
+  <view class="control-card card">
+    <view class="section-title" style="font-size:{{elderlyMode ? 38 : 32}}rpx;">水平云台控制</view><view class="section-desc" style="font-size:{{elderlyMode ? 28 : 24}}rpx;line-height:1.6;">范围 {{servoMinAngle}}° 至 +{{servoMaxAngle}}°，每次调整 {{servoStep}}°</view>
+    <view class="angle-scale"><view class="scale-track"><view class="scale-progress" style="width: {{anglePercent}}%;"></view><view class="scale-pointer" style="left: {{anglePercent}}%;"></view></view><view class="scale-labels"><text>{{servoMinAngle}}°</text><text>0°</text><text>+{{servoMaxAngle}}°</text></view></view>
+    <view class="horizontal-controller">
+      <button class="horizontal-button {{!hasControlAccess || !canTurnLeft ? 'disabled' : ''}}" disabled="{{!hasControlAccess || !canTurnLeft || controlling}}" data-direction="left" bindtap="controlCamera" hover-class="direction-active"><text class="button-arrow">←</text><text class="button-label">向左</text></button>
+      <button class="center-button" disabled="{{!hasControlAccess || controlling}}" data-direction="center" bindtap="controlCamera" hover-class="center-active"><view class="center-dot"></view><text>回中</text></button>
+      <button class="horizontal-button {{!hasControlAccess || !canTurnRight ? 'disabled' : ''}}" disabled="{{!hasControlAccess || !canTurnRight || controlling}}" data-direction="right" bindtap="controlCamera" hover-class="direction-active"><text class="button-arrow">→</text><text class="button-label">向右</text></button>
+    </view>
+    <view class="servo-angles">
+      <text>目标角度 {{targetAngle === null ? '—' : targetAngle + '°'}}</text>
+      <text>实际角度 {{actualAngle === null ? '—' : actualAngle + '°'}}</text>
+    </view>
+    <view wx:if="{{hasControlAccess && targetAngle === null && actualAngle === null}}" class="action-status">暂无实际角度，首次调整以 0° 为起点</view>
+    <view class="action-status">{{servoStatus}}<text wx:if="{{servoReason}}"> · {{servoReason}}</text></view>
+    <button wx:if="{{hasControlAccess}}" class="read-servo" size="mini" disabled="{{controlling}}" bindtap="refreshServoStatus">读取设备回报</button>
+  </view>
+  <view class="hint">云台仅支持水平旋转，请勿手动强行转动摄像头</view>
+</view>

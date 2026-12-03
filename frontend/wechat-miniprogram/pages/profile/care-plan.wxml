@@ -1,0 +1,20 @@
+<!-- 每日照护计划页面 -->
+<view class="plan-page {{role === 'elderly' ? 'elderly-mode' : ''}}">
+  <view class="page-head"><view><view class="title">每日照护计划</view><view class="desc">每天按时用药和测量，完成后点一下打勾</view></view><image class="head-icon feature-icon-image" src="/image/feature-icons/plan.png" mode="aspectFit" /></view>
+
+  <view class="progress-card"><view><view class="progress-title">今天已完成</view><view><text class="progress-number">{{completed}}</text><text class="progress-total"> / {{plans.length}} 项</text></view></view><view class="progress-ring {{plans.length && completed === plans.length ? 'complete' : ''}}">{{plans.length && completed === plans.length ? '✓' : completed}}</view></view>
+
+  <button class="add-button" bindtap="toggleForm">{{formVisible ? '收起添加表单' : '＋ 添加每日计划'}}</button>
+  <view wx:if="{{formVisible}}" class="add-form">
+    <view class="form-title">新计划</view>
+    <view class="field"><view class="label">事项类型</view><picker range="{{typeLabels}}" value="{{typeIndex}}" bindchange="onTypeChange"><view class="picker-value">{{typeLabels[typeIndex]}}<text>⌄</text></view></picker></view>
+    <view class="field"><view class="label">每天时间</view><picker mode="time" value="{{form.time}}" bindchange="onTimeChange"><view class="picker-value">{{form.time}}<text>⌄</text></view></picker></view>
+    <view class="field"><view class="label">计划名称（选填）</view><input value="{{form.title}}" bindinput="onTitleInput" maxlength="30" placeholder="例如：早餐后服降压药" /></view>
+    <button class="confirm-add" bindtap="addPlan">确认添加</button>
+  </view>
+
+  <view class="list-title">今日任务</view>
+  <view wx:if="{{plans.length}}" class="plan-list"><view class="plan-item {{item.completed ? 'done' : ''}}" wx:for="{{plans}}" wx:key="id"><view class="check" data-id="{{item.id}}" bindtap="togglePlan">{{item.completed ? '✓' : ''}}</view><view class="type-icon">{{item.icon}}</view><view class="plan-copy" data-id="{{item.id}}" bindtap="togglePlan"><view class="plan-name">{{item.title}}</view><view class="plan-meta">{{item.time}} · {{item.typeLabel}}</view></view><view class="delete" data-id="{{item.id}}" catchtap="deletePlan">删除</view></view></view>
+  <view wx:else class="empty"><image class="empty-icon feature-icon-image" src="/image/feature-icons/plan.png" mode="aspectFit" /><view class="empty-title">还没有每日计划</view><view class="empty-desc">可以添加服药、测血压和测血氧事项</view></view>
+  <view class="tip">每日零点后，任务会自动进入新一天的未完成状态。</view>
+</view>

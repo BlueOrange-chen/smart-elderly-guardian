@@ -1,0 +1,14 @@
+<!-- 首次使用引导页面 -->
+<view class="guide-page {{role === 'elderly' ? 'elderly-mode' : ''}}">
+  <view class="guide-top"><view><view class="guide-title">安心守护使用帮助</view><view class="guide-sub">左右滑动，了解主要功能</view></view><view class="step">{{current + 1}} / {{slides.length}}</view></view>
+  <swiper class="guide-swiper" current="{{current}}" bindchange="onSlideChange" duration="260">
+    <swiper-item wx:for="{{slides}}" wx:key="title">
+      <view class="slide-card">
+        <view class="visual {{item.theme}}"><view class="visual-ring"><view class="visual-icon">{{item.icon}}</view></view><view class="visual-wave one"></view><view class="visual-wave two"></view></view>
+        <view class="slide-copy"><view class="slide-title">{{item.title}}</view><view class="slide-desc">{{item.desc}}</view><view class="slide-tip"><view class="tip-icon">i</view><text>{{item.tip}}</text></view></view>
+      </view>
+    </swiper-item>
+  </swiper>
+  <view class="dots"><view class="dot {{current === index ? 'active' : ''}}" wx:for="{{slides}}" wx:key="title"></view></view>
+  <view class="guide-actions"><button class="previous" disabled="{{current === 0}}" bindtap="previous">上一步</button><button class="next" bindtap="next">{{current === slides.length - 1 ? '开始使用' : '下一步'}}</button></view>
+</view>

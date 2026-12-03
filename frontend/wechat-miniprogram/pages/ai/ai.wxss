@@ -1,0 +1,143 @@
+.ai-page {
+  height: calc(100vh - 100rpx);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 22rpx;
+}
+
+.ai-hero {
+  text-align: center;
+  padding: 8rpx 0 28rpx;
+}
+
+.bot {
+  width: 76rpx;
+  height: 62rpx;
+  margin: 0 auto 15rpx;
+  border-radius: 25rpx;
+  background: linear-gradient(135deg,#247cff,#64b2ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  box-shadow: 0 12rpx 30rpx rgba(36,124,255,.22);
+}
+
+.bot-eye {
+  width: 9rpx;
+  height: 16rpx;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.ai-title {
+  font-size: 36rpx;
+  font-weight: 750;
+}
+
+.ai-sub {
+  font-size: 23rpx;
+  color: #8b98aa;
+  margin-top: 7rpx;
+}
+
+.chat {
+  flex: 1;
+  min-height: 0;
+}
+
+.welcome {
+  padding: 30rpx;
+}
+
+.welcome-title {
+  font-size: 30rpx;
+  font-weight: 650;
+  margin-bottom: 20rpx;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 8rpx;
+  border-top: 1rpx solid #edf1f6;
+  color: #46566c;
+  font-size: 26rpx;
+}
+
+.suggestion-icon {
+  color: #247cff;
+  margin-right: 18rpx;
+}
+
+.arrow {
+  margin-left: auto;
+  color: #a8b3c2;
+  font-size: 38rpx;
+}
+
+.message-row {
+  display: flex;
+  margin: 18rpx 4rpx;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 76%;
+  padding: 20rpx 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  color: #35445a;
+  font-size: 27rpx;
+  line-height: 1.6;
+  box-shadow: 0 8rpx 24rpx rgba(37,79,132,.07);
+}
+
+.user .bubble {
+  color: #fff;
+  background: linear-gradient(135deg,#247cff,#55a7ff);
+  border-bottom-right-radius: 8rpx;
+}
+
+.assistant .bubble {
+  border-bottom-left-radius: 8rpx;
+}
+
+.typing {
+  color: #8b98aa;
+}
+
+.input-bar {
+  display: flex;
+  align-items: center;
+  margin-top: 18rpx;
+  padding: 12rpx 12rpx 12rpx 25rpx;
+  border-radius: 32rpx;
+}
+
+.input {
+  flex: 1;
+  height: 68rpx;
+  font-size: 27rpx;
+  color: #172033;
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 24rpx;
+  background: #dce4ee;
+  color: #fff;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.send.ready {
+  background: linear-gradient(135deg,#247cff,#55a7ff);
+}

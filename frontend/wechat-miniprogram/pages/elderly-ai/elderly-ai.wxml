@@ -1,0 +1,10 @@
+<view class="elder-ai-page">
+  <view class="ai-head"><view class="ai-face">☺</view><view><view class="title">健康小助手</view><view class="desc">有健康问题可以直接问我</view></view></view>
+
+  <scroll-view class="chat" scroll-y>
+    <view wx:if="{{!messages.length}}" class="welcome"><view class="welcome-title">您可以这样问：</view><view class="suggestion" wx:for="{{suggestions}}" wx:key="*this" data-text="{{item}}" bindtap="useSuggestion"><text>{{item}}</text><text>›</text></view></view>
+    <view wx:for="{{messages}}" wx:key="index" class="message {{item.type}}"><view>{{item.content}}</view></view>
+    <view wx:if="{{sending}}" class="message assistant"><view>正在想，请稍等…</view></view>
+  </scroll-view>
+  <view class="input-area"><input value="{{userInput}}" bindinput="onInput" bindconfirm="sendMessage" confirm-type="send" placeholder="请输入您的问题" /><button bindtap="sendMessage">发送</button></view>
+</view>

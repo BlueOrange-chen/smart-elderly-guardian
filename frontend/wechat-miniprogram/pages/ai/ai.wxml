@@ -1,0 +1,9 @@
+<view class="page-shell ai-page">
+  <view class="ai-hero"><view class="bot"><view class="bot-eye"></view><view class="bot-eye"></view></view><view class="ai-title">健康 AI 助手</view><view class="ai-sub">基于健康数据，为你提供日常参考</view></view>
+  <scroll-view class="chat" scroll-y>
+    <view wx:if="{{!messages.length}}" class="welcome card"><view class="welcome-title">你好，我能帮你了解什么？</view><view class="suggestion" wx:for="{{suggestions}}" wx:key="*this" data-text="{{item}}" bindtap="useSuggestion"><text class="suggestion-icon">✦</text><text>{{item}}</text><text class="arrow">›</text></view></view>
+    <view wx:for="{{messages}}" wx:key="index" class="message-row {{item.type}}"><view class="bubble">{{item.content}}</view></view>
+    <view wx:if="{{sending}}" class="message-row assistant"><view class="bubble typing">正在思考…</view></view>
+  </scroll-view>
+  <view class="input-bar card"><input class="input" value="{{userInput}}" bindinput="onInput" bindconfirm="sendMessage" confirm-type="send" placeholder="输入你的健康问题…" /><view class="send {{userInput ? 'ready' : ''}}" bindtap="sendMessage">↑</view></view>
+</view>

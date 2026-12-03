@@ -1,0 +1,39 @@
+<view class="elder-page">
+  <view class="elder-head"><view><view class="greeting">{{greeting}}，{{profile.name || '老人家'}}</view><view class="date-tip">今天也要照顾好自己</view></view><view class="head-actions"><view class="profile-entry" bindtap="openProfileEdit">个人信息</view><view class="logout" bindtap="logout">退出</view></view></view>
+  <view class="safe-banner {{healthStatus.state}}"><view class="safe-icon">{{healthStatus.state === 'normal' ? '✓' : healthStatus.state === 'warning' ? '!' : '·'}}</view><view><view class="safe-title">{{healthStatus.title}}</view><view class="safe-desc">采集时间：{{updatedAt}}</view></view><button bindtap="getLatestData" loading="{{loading}}">刷新</button></view>
+
+  <view class="big-title">我的健康数据</view>
+  <view class="health-grid">
+    <view class="elder-health heart-card"><view class="health-label">♥ 心率</view><view><text class="health-number">{{healthData.heartRate || '--'}}</text><text wx:if="{{healthData.heartRateValid}}" class="health-unit">次/分钟</text></view><view class="normal-tip">正常范围 60～100</view></view>
+    <view class="elder-health oxygen-card"><view class="health-label">● 血氧</view><view><text class="health-number">{{healthData.bloodOxygen || '--'}}</text><text wx:if="{{healthData.bloodOxygenValid}}" class="health-unit">%</text></view><view class="normal-tip">正常范围 95～100</view></view>
+  </view>
+  <view class="environment-card"><view><view class="env-label">室内温度</view><view class="env-value">{{healthData.temperature || '--'}}<text>°C</text></view></view><view class="env-line"></view><view><view class="env-label">空气湿度</view><view class="env-value">{{healthData.humidity || '--'}}<text>%</text></view></view></view>
+
+  <view class="big-title">今天要做的事</view>
+  <view class="elder-plan-card">
+    <view class="elder-plan-head"><view><view class="elder-plan-title">每日照护计划</view><view class="elder-plan-summary">{{planTotal ? planCompleted + '/' + planTotal + ' 项已完成' : '还没有添加计划'}}</view></view><button bindtap="openCarePlan">{{planTotal ? '管理计划' : '添加计划'}}</button></view>
+    <view wx:if="{{todayPlans.length}}" class="elder-plan-list"><view class="elder-plan-row {{item.completed ? 'done' : ''}}" wx:for="{{todayPlans}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleTodayPlan"><view class="elder-plan-check">{{item.completed ? '✓' : ''}}</view><view class="elder-plan-time">{{item.time}}</view><view class="elder-plan-name">{{item.title}}</view></view></view>
+    <view wx:if="{{planAllCompleted}}" class="elder-all-done">太好了，今天的事情都做完了！</view>
+  </view>
+
+  <view class="big-title">我想要</view>
+  <view class="large-actions">
+    <view class="action profile" bindtap="openProfileEdit"><view class="action-icon">我</view><view><view class="action-name">编辑个人信息</view><view class="action-desc">修改姓名、电话和健康资料</view></view><view class="action-arrow">›</view></view>
+    <view class="action trend" bindtap="openHealthTrends"><image class="action-icon feature-icon-image" src="/image/feature-icons/trend.png" mode="aspectFit" /><view><view class="action-name">健康趋势</view><view class="action-desc">看看最近7天或30天的变化</view></view><view class="action-arrow">›</view></view>
+    <view class="action plan" bindtap="openCarePlan"><image class="action-icon feature-icon-image" src="/image/feature-icons/plan.png" mode="aspectFit" /><view><view class="action-name">用药和测量计划</view><view class="action-desc">安排每天需要完成的事情</view></view><view class="action-arrow">›</view></view>
+    <view class="action report" bindtap="openHealthReport"><image class="action-icon feature-icon-image" src="/image/feature-icons/report.png" mode="aspectFit" /><view><view class="action-name">生成健康报告</view><view class="action-desc">保存图片后发给家人或医生</view></view><view class="action-arrow">›</view></view>
+    <view class="action guide" bindtap="openGuide"><image class="action-icon feature-icon-image" src="/image/feature-icons/help.png" mode="aspectFit" /><view><view class="action-name">使用帮助</view><view class="action-desc">重新看看各项功能怎样使用</view></view><view class="action-arrow">›</view></view>
+    <view class="action camera" bindtap="openCamera"><view class="action-icon">看</view><view><view class="action-name">查看摄像头</view><view class="action-desc">查看家里的实时画面</view></view><view class="action-arrow">›</view></view>
+    <view class="action ai" bindtap="openAi"><view class="action-icon">问</view><view><view class="action-name">健康小助手</view><view class="action-desc">有问题可以问一问</view></view><view class="action-arrow">›</view></view>
+    <view class="action record" bindtap="openRecords"><view class="action-icon">记</view><view><view class="action-name">健康记录</view><view class="action-desc">查看最近身体情况</view></view><view class="action-arrow">›</view></view>
+  </view>
+  <view class="big-title">紧急联系卡</view>
+  <view class="emergency-card">
+    <view class="emergency-head"><view class="emergency-symbol">☎</view><view><view class="emergency-title">需要帮助时，请联系家人</view><view class="emergency-tip">资料来自当前登录账号</view></view></view>
+    <view class="contact-primary"><view><view class="contact-label">紧急联系人</view><view class="contact-name">{{profile.emergencyContactName || '家属联系人'}}</view></view><view class="contact-phone">{{profile.emergencyContact || '未填写电话'}}</view></view>
+    <view class="info-row"><text>居住地址</text><text>{{profile.address || '尚未填写'}}</text></view>
+    <view class="info-row history"><text>既往病史</text><text>{{profile.medicalHistory || '无或尚未填写'}}</text></view>
+    <button class="family-call" bindtap="callFamily">☎ 一键联系家人</button>
+    <view class="edit-contact" bindtap="openProfileEdit">信息有变化？点击修改个人信息</view>
+  </view>
+</view>
